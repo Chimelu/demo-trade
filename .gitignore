@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# secrets (Exness keys live here — server/relay only, never EXPO_PUBLIC_)
+.env
