@@ -19,14 +19,6 @@ export type SettingsItem = {
 
 export type SettingsSection = { id: string; items: SettingsItem[] };
 
-export const ACCOUNT = {
-  balance: '$20k',
-  broker: 'Exness Technologies Ltd',
-  login: '25975437',
-  server: 'Exness-MT5Real',
-  accessPoint: 'Access Point #1',
-};
-
 export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
     id: 'account',
@@ -109,6 +101,23 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
         id: 'about',
         title: 'About',
         icon: { type: 'glyph', bg: '#0A84FF', glyph: { family: 'mci', name: 'information-variant' } },
+      },
+    ],
+  },
+  {
+    id: 'session',
+    items: [
+      {
+        id: 'admin',
+        title: 'Admin',
+        subtitle: 'Edit users, positions and trade history',
+        icon: { type: 'glyph', bg: '#5E5CE6', glyph: { family: 'mci', name: 'shield-account' } },
+        href: '/admin',
+      },
+      {
+        id: 'sign-out',
+        title: 'Sign Out',
+        icon: { type: 'glyph', bg: '#FF3B30', glyph: { family: 'mci', name: 'logout' } },
       },
     ],
   },

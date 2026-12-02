@@ -1,13 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
-import {
-  ACCOUNT,
-  INITIAL_PRICES,
-  POSITIONS,
-  SYMBOLS,
-  USD_RATES,
-  type Position,
-} from './trade-data';
+import { useAccountState, type Account } from './account-store';
+import { usePrices } from './price-store';
+import { ACCOUNT, SYMBOLS, USD_RATES, type Position } from './trade-data';
 
 export type LivePosition = Position & { currentPrice: number; profit: number };
 
@@ -23,35 +18,12 @@ export type AccountSnapshot = {
   positions: LivePosition[];
 };
 
-const TICK_MS = 1000;
-
-/** Demo market: random-walks each symbol's price every second. Swap for a real quotes stream later. */
-function useDemoPrices() {
-  const [prices, setPrices] = useState(INITIAL_PRICES);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setPrices((prev) => {
-        const next = { ...prev };
-        for (const [symbol, spec] of Object.entries(SYMBOLS)) {
-          const steps = Math.round((Math.random() - 0.5) * 6); // -3..3
-          next[symbol] = Number((prev[symbol] + steps * spec.tickStep).toFixed(spec.digits));
-        }
-        return next;
-      });
-    }, TICK_MS);
-    return () => clearInterval(id);
-  }, []);
-
-  return prices;
-}
-
-/** Account figures from positions + prices, using MT5 formulas (P/L and margin converted to USD). */
+/** Account figures from balance + positions + prices, using MT5 formulas (P/L and margin converted to USD). */
 export function computeAccount(
-  positions: Position[],
+  account: Pick<Account, 'currency' | 'balance' | 'leverage' | 'positions'>,
   prices: Record<string, number>,
 ): AccountSnapshot {
-  const live = positions.map((p) => {
+  const live = account.positions.map((p) => {
     const spec = SYMBOLS[p.symbol];
     const currentPrice = prices[p.symbol];
     const direction = p.side === 'buy' ? 1 : -1;
@@ -60,17 +32,17 @@ export function computeAccount(
       ...p,
       currentPrice,
       profit: (currentPrice - p.openPrice) * direction * p.volume * spec.contractSize * toUsd,
-      margin: (p.volume * spec.contractSize * currentPrice * toUsd) / ACCOUNT.leverage,
+      margin: (p.volume * spec.contractSize * currentPrice * toUsd) / account.leverage,
     };
   });
 
   const profit = live.reduce((sum, p) => sum + p.profit, 0);
   const margin = live.reduce((sum, p) => sum + p.margin, 0);
-  const equity = ACCOUNT.balance + profit;
+  const equity = account.balance + profit;
 
   return {
-    currency: ACCOUNT.currency,
-    balance: ACCOUNT.balance,
+    currency: account.currency,
+    balance: account.balance,
     equity,
     margin,
     freeMargin: equity - margin,
@@ -80,7 +52,15 @@ export function computeAccount(
   };
 }
 
-export function useLiveAccount(): AccountSnapshot {
-  const prices = useDemoPrices();
-  return useMemo(() => computeAccount(POSITIONS, prices), [prices]);
+const EMPTY_ACCOUNT = { ...ACCOUNT, balance: 0, positions: [] };
+
+/** Live account: server balance/positions, re-priced every tick of the demo market. */
+export function useLiveAccount() {
+  const prices = usePrices();
+  const { account, status, error } = useAccountState();
+  const snapshot = useMemo(
+    () => computeAccount(account ?? EMPTY_ACCOUNT, prices),
+    [account, prices],
+  );
+  return { ...snapshot, status, error };
 }

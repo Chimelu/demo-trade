@@ -9,11 +9,12 @@ type Props = {
   onWithdrawal?: () => void;
 };
 
-/** MT5 "Balance" alert: dims the whole app (tab bar included) and offers Deposit / Withdrawal. */
+/** MT5 "Balance" alert: dims the whole app (tab bar included) and offers the wired-up balance actions. */
 export function BalanceDialog({ visible, onClose, onDeposit, onWithdrawal }: Props) {
+  // Only offer actions that are wired up, plus Cancel.
   const actions = [
-    { label: 'Deposit', onPress: onDeposit },
-    { label: 'Withdrawal', onPress: onWithdrawal },
+    ...(onDeposit ? [{ label: 'Deposit', onPress: onDeposit }] : []),
+    ...(onWithdrawal ? [{ label: 'Withdrawal', onPress: onWithdrawal }] : []),
     { label: 'Cancel', onPress: undefined },
   ];
 

@@ -6,3 +6,9 @@ export function formatAmount(n: number, digits = 2): string {
   const sign = n < 0 && Number(fixed) !== 0 ? '-' : '';
   return sign + grouped + (dec ? `.${dec}` : '');
 }
+
+/** Parses a typed number, accepting "," as the decimal mark. Returns NaN for anything else. */
+export function parseNumberInput(text: string): number {
+  const cleaned = text.trim().replace(/\s/g, '').replace(',', '.');
+  return /^\d*\.?\d+$|^\d+\.$/.test(cleaned) ? Number(cleaned) : NaN;
+}

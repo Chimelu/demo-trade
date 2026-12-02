@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-import { isLiveFeed, quoteFeed, type Quote } from './quote-feed';
+import { isLiveFeed, quoteFeed, type Quote, type QuoteFeed } from './quote-feed';
 import type { WatchSymbol } from './watchlist';
 
-function initialQuotes(symbols: WatchSymbol[]): Record<string, Quote | undefined> {
-  if (isLiveFeed) return {}; // never show demo numbers as if they were live
+function initialQuotes(symbols: WatchSymbol[], live: boolean): Record<string, Quote | undefined> {
+  if (live) return {}; // never show demo numbers as if they were live
   return Object.fromEntries(
     symbols.map((s) => [
       s.symbol,
@@ -21,13 +21,23 @@ function initialQuotes(symbols: WatchSymbol[]): Record<string, Quote | undefined
   );
 }
 
-/** Latest quote per symbol, kept up to date from the active feed. */
-export function useQuotes(symbols: WatchSymbol[]) {
-  const [quotes, setQuotes] = useState(() => initialQuotes(symbols));
+/**
+ * Latest quote per symbol, kept up to date from `feed` (the Exness relay/demo feed by default).
+ * Pass `live` for feeds that are always real so demo numbers are never shown.
+ */
+export function useQuotes(symbols: WatchSymbol[], feed: QuoteFeed = quoteFeed, live = isLiveFeed) {
+  const [quotes, setQuotes] = useState(() => initialQuotes(symbols, live));
+
+  // New symbol list (e.g. switched account type): start again from empty / demo values.
+  const [prevSymbols, setPrevSymbols] = useState(symbols);
+  if (prevSymbols !== symbols) {
+    setPrevSymbols(symbols);
+    setQuotes(initialQuotes(symbols, live));
+  }
 
   useEffect(
     () =>
-      quoteFeed(symbols, (u) =>
+      feed(symbols, (u) =>
         setQuotes((prev) => {
           const old = prev[u.symbol];
           const next: Quote = {
@@ -43,7 +53,7 @@ export function useQuotes(symbols: WatchSymbol[]) {
           return { ...prev, [u.symbol]: next };
         }),
       ),
-    [symbols],
+    [symbols, feed],
   );
 
   return quotes;

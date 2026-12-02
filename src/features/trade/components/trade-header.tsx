@@ -10,10 +10,10 @@ type Props = {
   /** Floating P/L; when null (no open positions) the title is just the currency. */
   profit: number | null;
   onPressBalance?: () => void;
-  onPressNew?: () => void;
+  onPressAdd?: () => void;
 };
 
-export function TradeHeader({ currency, profit, onPressBalance, onPressNew }: Props) {
+export function TradeHeader({ currency, profit, onPressBalance, onPressAdd }: Props) {
   const tone = profit === null ? 'text-label' : profit < 0 ? 'text-sell' : 'text-buy';
 
   return (
@@ -26,7 +26,7 @@ export function TradeHeader({ currency, profit, onPressBalance, onPressNew }: Pr
         {profit === null ? currency : `${formatAmount(profit)} ${currency}`}
       </Text>
 
-      <GlassIconButton onPress={onPressNew} accessibilityLabel="New order">
+      <GlassIconButton onPress={onPressAdd} accessibilityLabel="Deposit or withdraw">
         <Ionicons name="add" size={30} color={Colors.label} />
       </GlassIconButton>
     </View>

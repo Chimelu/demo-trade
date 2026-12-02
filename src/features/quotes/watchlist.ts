@@ -1,3 +1,5 @@
+import { INITIAL_PRICES, SYMBOLS, type Broker } from '@/features/trade/trade-data';
+
 export type SymbolIcon =
   | { type: 'glyph'; bg: string; glyph: 'bitcoin' }
   | { type: 'letter'; bg: string; text: string }
@@ -52,3 +54,35 @@ export const WATCHLIST: WatchSymbol[] = [
     demo: { bid: 1.86517, spread: 18, open: 1.8664, low: 1.86404, high: 1.86743 },
   },
 ];
+
+const BOOM = '#6B5D4B';
+const CRASH = '#5E4A86';
+const VOL = '#3E8C84';
+const STEP = '#A5674E';
+
+/** Deriv watchlist. Prices are always live (Deriv public feed), so `demo` is only a placeholder. */
+const deriv = (symbol: string, letter: string, bg: string): WatchSymbol => {
+  const bid = INITIAL_PRICES[symbol];
+  return {
+    symbol,
+    digits: SYMBOLS[symbol].digits,
+    icon: { type: 'letter', bg, text: letter },
+    demo: { bid, spread: 0, open: bid, low: bid, high: bid },
+  };
+};
+
+export const DERIV_WATCHLIST: WatchSymbol[] = [
+  deriv('Boom 1000 Index', 'B', BOOM),
+  deriv('Crash 1000 Index', 'C', CRASH),
+  deriv('Boom 500 Index', 'B', BOOM),
+  deriv('Crash 500 Index', 'C', CRASH),
+  deriv('Volatility 10 Index', 'V', VOL),
+  deriv('Volatility 25 Index', 'V', VOL),
+  deriv('Volatility 50 Index', 'V', VOL),
+  deriv('Volatility 75 Index', 'V', VOL),
+  deriv('Volatility 100 Index', 'V', CRASH),
+  deriv('Step Index 500', 'S', STEP),
+  deriv('Boom 100 Index', 'B', BOOM),
+];
+
+export const WATCHLISTS: Record<Broker, WatchSymbol[]> = { exness: WATCHLIST, deriv: DERIV_WATCHLIST };
