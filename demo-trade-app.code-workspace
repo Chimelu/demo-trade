@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Demotrade-backend"
+		},
+		{
+			"path": "../demo-trade-app-admin"
+		}
+	],
+	"settings": {}
+}

@@ -9,4 +9,4 @@ export const loginNumber = (id: string) =>
   parseInt(id.replace(/-/g, '').slice(0, 8), 16) % 1_000_000_000;
 
 /** "69184227 - Exness Demo" */
-export const accountLine = (a: SessionUser) => `${loginNumber(a.id)} - ${BROKER_LABELS[a.broker]} Demo`;
+export const accountLine = (a: SessionUser) => `${loginNumber(a.id)} - ${BROKER_LABELS[a.broker]} -MT5Real`;

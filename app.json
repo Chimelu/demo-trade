@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "demo-trade-app",
-    "slug": "demo-trade-app",
+    "name": "MetaTrader 5",
+    "slug": "metatrader5",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "demotradeapp",
+    "icon": "./assets/images/image.png",
+    "scheme": "metatrader5",
     "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/expo.icon",

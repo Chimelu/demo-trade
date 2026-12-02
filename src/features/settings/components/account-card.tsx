@@ -31,13 +31,15 @@ export function AccountCard() {
             {user ? accountName(user) : '—'}
           </Text>
           <Text className="mt-0.5 text-[15px] text-label" numberOfLines={1}>
-            {user?.email}
+            
+          {user && accountName(user) === 'Deriv' ? 'Deriv' : 'Exness Technologies Ltd'}
           </Text>
           <Text className="mt-[10px] text-[15px] text-label" numberOfLines={1}>
             {user ? accountLine(user) : ''}
           </Text>
           <Text className="text-[15px] text-label" numberOfLines={1}>
-            {account ? `${formatAmount(account.balance)} ${account.currency}` : '—'}
+            {/* {account ? `${formatAmount(account.balance)} ${account.currency}` : '—'} */}
+            Access Point #1
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={17} color={Colors.chevron} />
