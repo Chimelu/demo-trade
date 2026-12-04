@@ -1,6 +1,19 @@
-import Svg, { Line, Polyline, Rect } from 'react-native-svg';
+import Svg, { Circle, Line, Polyline, Rect } from 'react-native-svg';
 
 type Props = { size: number; color: string };
+
+/** Trade header balance button: card with a top stripe and a row of four dots (MT5 iOS glyph). */
+export function CardGlyph({ size, color }: Props) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Rect x={2.5} y={5} width={19} height={14} rx={2.2} stroke={color} strokeWidth={1.6} />
+      <Line x1={2.5} y1={8.6} x2={21.5} y2={8.6} stroke={color} strokeWidth={1.6} />
+      {[7, 10.33, 13.67, 17].map((cx) => (
+        <Circle key={cx} cx={cx} cy={13.4} r={1} fill={color} />
+      ))}
+    </Svg>
+  );
+}
 
 /** Trade tab: rounded square with a zig-zag uptrend line (MT5 iOS glyph). */
 export function TradeGlyph({ size, color }: Props) {

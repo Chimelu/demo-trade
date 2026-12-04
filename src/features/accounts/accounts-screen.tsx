@@ -152,9 +152,9 @@ function AccountRow({ account, summary, current, onPress, onLongPress }: RowProp
           >
             {name}
           </Text>
-          <View className="ml-2 rounded-full border border-[#34C759]/60 px-2 py-[1px]">
+          {/* <View className="ml-2 rounded-full border border-[#34C759]/60 px-2 py-[1px]">
             <Text className="text-[13px] font-medium text-[#34C759]">Demo</Text>
-          </View>
+          </View> */}
         </View>
         <Text className="mt-0.5 text-[15px] text-secondary" numberOfLines={1}>
           {accountLine(account)}

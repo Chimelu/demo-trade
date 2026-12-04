@@ -1,5 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -39,15 +40,35 @@ export function QuotesScreen() {
     <View className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
       <View className="flex-row items-center px-4 pb-2 pt-1.5">
         <GlassIconButton accessibilityLabel="Display mode">
-          <MaterialCommunityIcons name="format-list-bulleted" size={24} color={Colors.label} />
+          <SymbolView
+            name="list.bullet"
+            size={21}
+            weight="medium"
+            tintColor={Colors.label}
+            fallback={
+              <MaterialCommunityIcons name="format-list-bulleted" size={24} color={Colors.label} />
+            }
+          />
         </GlassIconButton>
         <Text className="flex-1 pl-[56px] text-center text-[18px] font-semibold text-label">Quotes</Text>
         <View className="flex-row gap-[10px]">
           <GlassIconButton accessibilityLabel="Edit">
-            <Ionicons name="pencil" size={22} color={Colors.label} />
+            <SymbolView
+              name="pencil"
+              size={22}
+              weight="medium"
+              tintColor={Colors.label}
+              fallback={<Ionicons name="pencil-outline" size={22} color={Colors.label} />}
+            />
           </GlassIconButton>
           <GlassIconButton accessibilityLabel="Search">
-            <Ionicons name="search" size={24} color={Colors.label} />
+            <SymbolView
+              name="magnifyingglass"
+              size={21}
+              weight="semibold"
+              tintColor={Colors.label}
+              fallback={<Ionicons name="search" size={24} color={Colors.label} />}
+            />
           </GlassIconButton>
         </View>
       </View>

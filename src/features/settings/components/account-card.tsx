@@ -31,15 +31,18 @@ export function AccountCard() {
             {user ? accountName(user) : '—'}
           </Text>
           <Text className="mt-0.5 text-[15px] text-label" numberOfLines={1}>
+          {user?.broker === 'deriv' ? 'Deriv(SVG)LLC' : 'Exness Technologies Ltd'}
             
-          {user && accountName(user) === 'Deriv' ? 'Deriv' : 'Exness Technologies Ltd'}
+       
           </Text>
           <Text className="mt-[10px] text-[15px] text-label" numberOfLines={1}>
-            {user ? accountLine(user) : ''}
+          {user?.broker === 'deriv' ? '100318395 - DerivSVG-Server-02' : '274664777 - Exness - MT5Real'}
+            
+            {/* {user ? accountLine(user) : ''} */}
           </Text>
           <Text className="text-[15px] text-label" numberOfLines={1}>
             {/* {account ? `${formatAmount(account.balance)} ${account.currency}` : '—'} */}
-            Access Point #1
+            {user?.broker === 'deriv' ? 'Access Server - London 01' : 'Access Point #1'}
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={17} color={Colors.chevron} />

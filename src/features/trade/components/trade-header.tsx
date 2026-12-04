@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
+import { CardGlyph } from '@/components/ui/custom-icons';
 import { GlassIconButton } from '@/components/ui/glass-icon-button';
 import { Colors } from '@/constants/colors';
 import { formatAmount } from '@/lib/format';
@@ -19,7 +20,7 @@ export function TradeHeader({ currency, profit, onPressBalance, onPressAdd }: Pr
   return (
     <View className="flex-row items-center justify-between px-4 pb-2 pt-1.5">
       <GlassIconButton onPress={onPressBalance} accessibilityLabel="Balance">
-        <Ionicons name="card-outline" size={24} color={Colors.secondary} />
+        <CardGlyph size={26} color={Colors.secondary} />
       </GlassIconButton>
 
       <Text className={`mx-2 flex-1 text-center font-condensed text-[21px] ${tone}`} numberOfLines={1}>

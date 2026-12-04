@@ -1,20 +1,21 @@
+
 {
   "expo": {
-    "name": "MetaTrader 5",
-    "slug": "metatrader5",
+    "name": "MetaTrade 5",
+    "slug": "demo-trade-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/image.png",
     "scheme": "metatrader5",
     "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.chimelu.demotradeapp",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
+      "package": "com.chimelu.demotradeapp",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

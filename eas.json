@@ -1,3 +1,4 @@
+
 {
   "cli": {
     "version": ">= 27.11.0",
@@ -14,6 +15,13 @@
         "EXPO_PUBLIC_API_URL": "https://demotrade-back.vercel.app"
       }
     },
+    "testflight": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://demotrade-back.vercel.app"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "env": {
@@ -22,6 +30,15 @@
     }
   },
   "submit": {
+    "testflight": {
+      "ios": {
+        "ascApiKeyPath": "/Users/chumeluezeoguine/.appstoreconnect/private_keys/AuthKey_2W9RF48HM2.p8",
+        "ascApiKeyIssuerId": "cf5fd2c0-5dd5-40ae-bd98-0c5c180357e6",
+        "ascApiKeyId": "2W9RF48HM2",
+        "appleTeamId": "DZ3KBJA8A4",
+        "ascAppId": "6842091441"
+      }
+    },
     "production": {}
   }
 }

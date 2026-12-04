@@ -27,9 +27,14 @@ export function PriceText({ price, digits, colorClass }: Props) {
   const { small, big, sup } = splitPrice(price, digits);
   return (
     <View className="flex-row items-start">
-      <Text className={`mt-[8px] font-condensed text-[16px] ${colorClass}`}>{small}</Text>
-      <Text className={`font-condensed text-[27px] leading-[29px] ${colorClass}`}>{big}</Text>
-      {sup ? <Text className={`mt-[1px] font-condensed text-[13px] ${colorClass}`}>{sup}</Text> : null}
+      {/* Nested so the small prefix and the big pips share one baseline, like MT5. */}
+      <Text className={`font-condensed text-[28px] leading-[31px] ${colorClass}`}>
+        <Text className="text-[19px]">{small}</Text>
+        {big}
+      </Text>
+      {sup ? (
+        <Text className={`mt-[2px] font-condensed text-[14px] ${colorClass}`}>{sup}</Text>
+      ) : null}
     </View>
   );
 }
